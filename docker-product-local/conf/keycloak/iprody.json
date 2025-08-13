@@ -1,0 +1,60 @@
+{
+  "id": "iprody",
+  "realm": "iprody",
+  "enabled": true,
+  "roles": {
+    "realm": [
+      { "name": "ADMIN", "description": "Product Admin" },
+      { "name": "USER", "description": "Product User" }
+    ]
+  },
+  "users": [
+    {
+      "username": "product_admin",
+      "enabled": true,
+      "email": "admin@iprody.com",
+      "emailVerified": true,
+      "firstName": "Product",
+      "lastName": "Admin",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "!QAZxdr5",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["ADMIN", "USER"],
+      "requiredActions": []
+    },
+    {
+      "username": "product_user",
+      "enabled": true,
+      "email": "user@iprody.com",
+      "emailVerified": true,
+      "firstName": "Product",
+      "lastName": "User",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "!QAZxdr5",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["USER"],
+      "requiredActions": []
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "product-service",
+      "enabled": true,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "topsecret123",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "publicClient": false,
+      "redirectUris": ["*"],
+      "protocol": "openid-connect"
+    }
+  ]
+}

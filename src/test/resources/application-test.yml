@@ -1,0 +1,7 @@
+keycloak:
+  auth-server-url: http://localhost:8080
+  realm: iprody
+  client-id: product-service
+  client-secret: topsecret123
+  username: product_user
+  password: "!QAZxdr5"

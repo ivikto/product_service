@@ -1,0 +1,57 @@
+server:
+  port: 8443
+  ssl:
+    enabled: true
+    enabled-protocols: TLSv1.2,TLSv1.3
+    key-store: classpath:security/keystore.p12
+    key-store-type: PKCS12
+    key-store-password: product-service
+    key-alias: product-service
+
+spring:
+  profiles:
+    active: test
+  application:
+    name: product-service
+  jmx:
+    enabled: false
+  main:
+    web-application-type: reactive
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/iprody
+          jwk-set-uri: http://localhost:8080/realms/iprody/protocol/openid-connect/certs
+
+  r2dbc:
+    url: r2dbc:postgresql://postgres:5432/product_db
+    username: product
+    password: product
+
+  flyway:
+    enabled: true
+    url: jdbc:postgresql://postgres:5432/product_db
+    user: product
+    password: product
+
+management:
+  server:
+    port: 8080
+    ssl:
+      enabled: false
+  endpoint:
+    health:
+      show-details: always
+    logfile:
+      external-file: logs/application.log
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  tracing:
+    enabled: true
+    sampling:
+      probability: 1.0
+    propagation:
+      type: B3

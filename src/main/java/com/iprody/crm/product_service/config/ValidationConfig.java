@@ -1,0 +1,21 @@
+package com.iprody.crm.product_service.config;
+
+import jakarta.validation.Validator;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.validation.beanvalidation.LocalValidatorFactoryBean;
+
+/**
+ * Validator config.
+ */
+@Configuration
+public class ValidationConfig {
+
+    /**
+     * Validator for REST.
+     */
+    @Bean
+    public Validator validator() {
+        return new LocalValidatorFactoryBean();
+    }
+}
